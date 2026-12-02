@@ -19,16 +19,19 @@ def change_pos(blocks, x1, y1, x2, y2):
     b = find_block(blocks, x2, y2)
 
     if a is None or b is None:
-        return "ERROR: brak klocka na tej pozycji"
+        return -1
     if a is b:
-        return "ERROR: wybrano ten sam klocek"
+        return -1
     if abs(x1 - x2) + abs(y1 - y2) != 1:
-        return "ERROR: klocki muszą być w tym samym wierszu lub kolumnie"
-
+        return -1
+    if a.val != 0 and b.val != 0:
+        return -1
     
     a.pos_x, b.pos_x = b.pos_x, a.pos_x
     a.pos_y, b.pos_y = b.pos_y, a.pos_y
-    return "OK"
+    a, b = b, a
+    
+    return 1
 
 def draw_blocks(blocks):
     print()
@@ -37,6 +40,11 @@ def draw_blocks(blocks):
         if block.pos_y == 3:   # koniec wiersza
             print()
 
+def is_sorted(blocks):
+    for i in range(len(blocks)):
+        if(blocks[i+1].val >= blocks[i].val):
+            return False
+    return True 
 values = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
 random.shuffle(values)
 blocks = [] #lista klocków
@@ -45,9 +53,9 @@ for x in range(4):
     for y in range(4):
         blocks.append(Block(values[i],x,y))
         i = i+1
-while(True):
+while(is_sorted(blocks)==False):
     draw_blocks(blocks)
-    print("Wybierz klocki do zamiany, wpisz ich współrzędne(x,y,x,y) od 0 do 4")
+    print("Wybierz klocki do zamiany, wpisz ich współrzędne(rząd,kolumna,rząd,kolumna) od 0 do 3")
     text = input()
     x1, y1, x2, y2 = [int(n) for n in text.split(" ")]
     change_pos(blocks,x1, y1, x2, y2)
