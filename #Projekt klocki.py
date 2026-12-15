@@ -28,27 +28,28 @@ def change_pos(blocks, x1, y1, x2, y2): #funkcja zmamieniająca pozycje bloków 
     
     a.pos_x, b.pos_x = b.pos_x, a.pos_x
     a.pos_y, b.pos_y = b.pos_y, a.pos_y
-    a, b = b, a
+    
     
     return 1
 
 def draw_blocks(blocks):
     print()
-    for block in sorted(blocks, key=lambda b: (b.pos_x, b.pos_y)):
+    for block in sorted(blocks, key=lambda b: (b.pos_x, b.pos_y)): #funkcja sortująca bloki według pozycji najpierw x potem y 
         print(f"{block.val:2}", end=" ")
         if block.pos_y == 3:   # koniec wiersza
             print()
 
 def is_sorted(blocks):
-    for i in range(len(blocks)):
-        if(blocks[i+1].val >= blocks[i].val):
+    ordered = sorted(blocks, key=lambda b: (b.pos_x, b.pos_y))  #sortowanie bloków według pozycji 
+    for i in range(len(ordered) - 2):#-2 ponieważ zero w ostatnim polu planszy
+        if ordered[i].val > ordered[i + 1].val:#sprawdzenie czy wartości bloków są w odpowiedniej kolejnosći 
             return False
-    return True 
+    return True
 values = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
-random.shuffle(values)
+random.shuffle(values)#losowanie wartości początkowych 
 blocks = [] #lista klocków
 i = 0 #itertaor 
-for x in range(4):
+for x in range(4): #kreowanie planszy 
     for y in range(4):
         blocks.append(Block(values[i],x,y))
         i = i+1
