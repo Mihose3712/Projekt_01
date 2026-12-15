@@ -1,5 +1,4 @@
 #Projekt klocki 
-import pygame as py
 import random
 import time
 class Block: #klocki na planszy
@@ -8,19 +7,19 @@ class Block: #klocki na planszy
         self.pos_x = pos_x
         self.pos_y = pos_y
     
-def find_block(blocks, x, y):
+def find_block(blocks, x, y): #funkcja znajdująca blok na planszy na podstawie podanych koordynatów 
     for block in blocks:
         if block.pos_x == x and block.pos_y == y:
-            return block
+            return block #zwracany jest cały obiekt 
     return None
 
-def change_pos(blocks, x1, y1, x2, y2):
+def change_pos(blocks, x1, y1, x2, y2): #funkcja zmamieniająca pozycje bloków na planszy 
     a = find_block(blocks, x1, y1)
     b = find_block(blocks, x2, y2)
 
-    if a is None or b is None:
+    if a is None or b is None: #wyjątek dla niestniejących bloków
         return -1
-    if a is b:
+    if a is b: #wyjątek gdy bloki są takie same
         return -1
     if abs(x1 - x2) + abs(y1 - y2) != 1:
         return -1
