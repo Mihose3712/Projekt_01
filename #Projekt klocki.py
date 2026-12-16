@@ -57,6 +57,6 @@ while(is_sorted(blocks)==False):
     draw_blocks(blocks)
     print("Wybierz klocki do zamiany, wpisz ich współrzędne(rząd,kolumna,rząd,kolumna) od 0 do 3")
     text = input()
-    x1, y1, x2, y2 = [int(n) for n in text.split(" ")]
+    x1, y1, x2, y2 = [int(n) for n in text.split(" ")] #przypisywanie wartości 
     change_pos(blocks,x1, y1, x2, y2)
 
